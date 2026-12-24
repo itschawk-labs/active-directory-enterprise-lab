@@ -1,0 +1,37 @@
+# Credentials and local settings
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.rdp
+*credentials*.xml
+*secrets*.json
+
+# Virtual machines, disk images and memory dumps
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.sav
+*.mem
+*.dmp
+*.vbox
+*.vbox-prev
+Snapshots/
+
+# Logs, raw exports and temporary data
+*.log
+*.evtx
+*.zip
+*.7z
+out/
+exports/
+.tmp/
+Thumbs.db
+.DS_Store
