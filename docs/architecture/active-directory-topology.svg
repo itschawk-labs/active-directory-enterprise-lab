@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <title>Active Directory enterprise identity lab</title>
+  <desc>Network and identity views of the CORP lab. DC01 provides Active Directory Domain Services and DNS to workstation WS01. The five department organizational units each contain ten users. The hr01 account belongs to GG_HR_Employees.</desc>
+  <defs>
+    <style>
+      text{font-family:DejaVu Sans,Arial,sans-serif;fill:#262822}
+      .mono{font-family:DejaVu Sans Mono,monospace}
+      .serif{font-family:DejaVu Serif,serif}
+      .b{font-weight:700}
+      .line{fill:none;stroke:#31332b;stroke-width:2}
+      .muted{fill:#5c6054}
+      .label{font-size:19px;font-weight:700;letter-spacing:1px}
+      .body{font-size:22px}
+      .small{font-size:18px}
+    </style>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#b9bba9" stroke-width=".55" opacity=".45"/>
+    </pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" x2="0" y1="0" y2="7" stroke="#909382" stroke-width=".9" opacity=".45"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#31332b" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <!-- Sheet -->
+  <rect width="1200" height="1200" fill="#f4f1e5"/>
+  <rect x="43" y="43" width="1114" height="1114" fill="none" stroke="#31332b" stroke-width="2"/>
+  <rect x="54" y="54" width="1092" height="1092" fill="none" stroke="#a1a291" stroke-width="1"/>
+  <text x="80" y="96" class="mono label">SYSTEM ARCHITECTURE</text>
+  <text x="1120" y="96" text-anchor="end" class="mono small">ORACLE VIRTUALBOX LAB</text>
+  <line x1="80" x2="1120" y1="112" y2="112" class="line"/>
+  <text x="78" y="177" class="serif b" font-size="59" letter-spacing="-1">Active Directory</text>
+  <text x="82" y="218" class="body">Enterprise identity lab</text>
+  <text x="1120" y="218" class="mono body b" text-anchor="end">CORP / corp.example.test</text>
+
+  <!-- Network view -->
+  <rect x="80" y="251" width="1040" height="405" fill="url(#grid)" stroke="#31332b" stroke-width="2"/>
+  <rect x="80" y="251" width="1040" height="45" fill="#e4e1d3" stroke="#31332b" stroke-width="2"/>
+  <text x="101" y="280" class="mono label">NETWORK VIEW</text>
+  <text x="1099" y="280" class="mono body b" text-anchor="end">10.10.10.0/24</text>
+  <!-- Domain controller node -->
+  <rect x="105" y="323" width="395" height="262" fill="#f4f1e5" stroke="#31332b" stroke-width="2.5"/>
+  <rect x="115" y="333" width="375" height="53" fill="url(#hatch)" stroke="#31332b" stroke-width="1.4"/>
+  <text x="131" y="369" class="mono b" font-size="27">DC01</text>
+  <g transform="translate(420 344)" fill="none" stroke="#31332b" stroke-width="2">
+    <rect width="52" height="13"/><rect y="18" width="52" height="13"/>
+    <circle cx="7" cy="6.5" r="2"/><circle cx="7" cy="24.5" r="2"/>
+    <path d="M17 6.5H42 M17 24.5H42"/>
+  </g>
+  <text x="131" y="421" class="body b">Domain controller</text>
+  <text x="131" y="450" class="body">Windows Server</text>
+  <text x="131" y="479" class="mono body b">10.10.10.10</text>
+  <line x1="131" x2="474" y1="495" y2="495" stroke="#8a8c7b"/>
+  <text x="131" y="524" class="small">Active Directory Domain Services</text>
+  <text x="131" y="552" class="small">Domain Name System (DNS)</text>
+
+  <!-- Workstation node -->
+  <rect x="700" y="323" width="395" height="262" fill="#f4f1e5" stroke="#31332b" stroke-width="2.5"/>
+  <rect x="710" y="333" width="375" height="53" fill="url(#hatch)" stroke="#31332b" stroke-width="1.4"/>
+  <text x="726" y="369" class="mono b" font-size="27">WS01</text>
+  <g transform="translate(1019 342)" fill="none" stroke="#31332b" stroke-width="2">
+    <rect width="53" height="31"/><path d="M26.5 31V41 M12 41H41"/>
+  </g>
+  <text x="726" y="421" class="body b">HR workstation</text>
+  <text x="726" y="450" class="body">Windows 11 Enterprise</text>
+  <text x="726" y="479" class="mono body b">10.10.10.20</text>
+  <line x1="726" x2="1069" y1="495" y2="495" stroke="#8a8c7b"/>
+  <text x="726" y="524" class="small">Domain member</text>
+  <text x="726" y="552" class="mono small b">User: CORP\hr01</text>
+
+  <!-- Network relation -->
+  <rect x="515" y="397" width="170" height="62" fill="#f4f1e5"/>
+  <text x="600" y="420" text-anchor="middle" class="small b">DNS</text>
+  <text x="600" y="446" text-anchor="middle" class="small">Authentication</text>
+  <path d="M508 479H692" class="line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="105" y="607" width="990" height="33" fill="#f4f1e5"/>
+  <text x="116" y="630" class="mono small">CLIENT DNS: 10.10.10.10</text>
+  <text x="1084" y="630" text-anchor="end" class="mono small b">DOMAIN LOGIN VERIFIED</text>
+
+  <!-- logical identity view -->
+  <rect x="80" y="680" width="1040" height="371" fill="#f4f1e5" stroke="#31332b" stroke-width="2"/>
+  <rect x="80" y="680" width="1040" height="45" fill="#e4e1d3" stroke="#31332b" stroke-width="2"/>
+  <text x="101" y="709" class="mono label">IDENTITY VIEW</text>
+  <text x="1099" y="709" text-anchor="end" class="mono small">DIRECTORY ON DC01</text>
+  <rect x="339" y="746" width="522" height="47" fill="#f4f1e5" stroke="#31332b" stroke-width="2"/>
+  <text x="600" y="777" class="mono body b" text-anchor="middle">corp.example.test</text>
+  <text x="105" y="823" class="small muted">Departmental organizational units (OUs)</text>
+  <path d="M600 793V837H198 M600 837H1002 M198 837V858 M399 837V858 M600 837V858 M801 837V858 M1002 837V858" class="line"/>
+  <g font-size="21" text-anchor="middle">
+    <rect x="105" y="858" width="186" height="79" fill="#dadcc9" stroke="#31332b" stroke-width="3"/>
+    <text x="198" y="890" class="b">HR</text><text x="198" y="918" class="small">10 users</text>
+    <rect x="306" y="858" width="186" height="79" fill="none" stroke="#31332b" stroke-width="2"/>
+    <text x="399" y="890" class="b">Finance</text><text x="399" y="918" class="small">10 users</text>
+    <rect x="507" y="858" width="186" height="79" fill="none" stroke="#31332b" stroke-width="2"/>
+    <text x="600" y="890" class="b">Engineering</text><text x="600" y="918" class="small">10 users</text>
+    <rect x="708" y="858" width="186" height="79" fill="none" stroke="#31332b" stroke-width="2"/>
+    <text x="801" y="890" class="b">Operations</text><text x="801" y="918" class="small">10 users</text>
+    <rect x="909" y="858" width="186" height="79" fill="none" stroke="#31332b" stroke-width="2"/>
+    <text x="1002" y="890" class="b">IT</text><text x="1002" y="918" class="small">10 users</text>
+  </g>
+  <path d="M198 937V961H105" class="line"/>
+  <rect x="105" y="971" width="990" height="60" fill="#e4e1d3" stroke="#8a8c7b"/>
+  <text x="119" y="995" class="small b">HR security group</text>
+  <text x="119" y="1017" class="mono small">GG_HR_Employees</text>
+  <text x="1081" y="995" class="small b" text-anchor="end">Member: CORP\hr01</text>
+  <text x="1081" y="1017" class="small" text-anchor="end">Membership verified on WS01</text>
+
+  <!-- Summary -->
+  <line x1="80" x2="1120" y1="1073" y2="1073" stroke="#31332b" stroke-width="2.5"/>
+  <text x="80" y="1112" class="mono body b">50 DEPARTMENTAL USER ACCOUNTS</text>
+  <text x="1120" y="1112" class="mono small" text-anchor="end">5 DEPARTMENTS / 2 VIRTUAL MACHINES</text>
+</svg>
